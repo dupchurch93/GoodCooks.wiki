@@ -2,7 +2,7 @@
 
 ## MVP(Minimum Viable Product)
 1. Live Application
-   * Host on Heroku
+- Host on Heroku
 2. User Account Creation/Login. Demo/Guest Login
 3. Production README
 4. Cooks (Books)
