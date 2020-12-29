@@ -16,8 +16,8 @@
    - Discussion of both challenges faced and the way the team solved them
    - Code snippets to highlight the best code
 ## 4. Cooks (Books)
-    - Logged in users can rate and save recipes to cupboards
-    - User
+   - Logged in users can rate and save recipes to cupboards
+   - User
 ## 5. Cupboard (Bookshelves)
 ## 6. Reviews/Rating
 ## 7. Cooked Status (Read Status)
