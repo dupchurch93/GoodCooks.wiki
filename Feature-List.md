@@ -10,6 +10,7 @@
 ## 3. Cooks (Books)
    - Logged in users can save recipes when logged in
    - Users can view recipes whether logged in or logged out
+   - Logged in users can create recipes to share
 ## 4. Cupboard (Bookshelves)
    - Users can add/delete recipes to their cupboards
    - Users can create/delete cupboards
@@ -28,7 +29,12 @@
    - Code snippets to highlight the best code
 # Bonus
 ## 8. Searching by models (recipe name, recipe author, cuisine type)
+   - Users have the ability to dictate and search by model
 ## 9. Tags for recipes (cuisine type, main ingredient, origin)
+   - Authors of recipes can add tags that describe the recipe
+   - Users can view recipes by tag type
 ## 10. Awards (Top cuisine type, best cook, etc.)
+   - Show top rated recipes, authors, etc.
 ## 11. Recommendations
+   - Recommend recipes for users based on highly rated recipes
 
