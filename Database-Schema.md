@@ -13,16 +13,19 @@ Schema for PostgresQL using Sequelize ORM
 
 - unique index on `username`
 - unique index on `email`
-- Sequelize `hasMany` `Chirps` association
-- Sequelize `hasMany` `Likes` association
-- Sequelize `belongsToMany` `Chirps` through `Likes` as `LikedChirps` association
+- Sequelize `hasMany` `Recipes` association
+- Sequelize `hasMany` `Reviews` association
+- Sequelize `belongsToMany` `Recipes` through `Ratings` as `ReviewedRecipes` association
   
-## `Chirps`
+## `Recipes`
 
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `body`               | string    | not null                       |
+| `name`               | string    | not null                       |
+| `description`        | text      | not null                       |
+| `ingredients`        | text      | not null                       |
+| `instructions`       | text      | not null                       |
 | `authorId`           | integer   | not null, indexed, foreign key |
 | `createdAt`          | datetime  | not null                       |
 | `updatedAt`          | datetime  | not null                       |
@@ -30,9 +33,11 @@ Schema for PostgresQL using Sequelize ORM
 - `authorId` references `Users` table
 - index on `authorId`
 - Sequelize `belongsTo` `Users` association
-- Sequelize `hasMany` `Likes` association
-- Sequelize `belongsToMany` `Users` through `Likes` as `LikedUsers` association
-  
+- Sequelize `hasMany` `Ingredients` association
+- Sequelize `hasMany` `Ratings` association
+
+
+
 ## `Likes`
 
 | column name       | data type | details                        |
