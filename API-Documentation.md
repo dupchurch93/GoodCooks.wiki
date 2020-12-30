@@ -9,6 +9,7 @@
 | /recipes/5/edit | GET    |Show a form to edit the recipe with the id of 5|
 | /recipes/5/     | PUT/PATCH(HTML-POST)  |Update a recipe with the id of 5  |
 | /recipes/5/delete      | DELETE(HTML-POST)  | Delete a recipe with the id of 5 |
+| /profile      | GET  | Show a page with user's profile info, cupboards, etc. |
 
 # GoodCooks Post RESTful API Routes
 | Path              |HTTP Verb  | Meaning                   |
