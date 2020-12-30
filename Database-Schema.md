@@ -26,12 +26,10 @@ Schema for PostgresQL using Sequelize ORM
 | `description`        | text      | not null                       |
 | `ingredients`        | text      | not null                       |
 | `instructions`       | text      | not null                       |
-| `authorId`           | integer   | not null, indexed, foreign key |
+| `author`           | string   | not null|
 | `createdAt`          | datetime  | not null                       |
 | `updatedAt`          | datetime  | not null                       |
 
-- `authorId` references `Users` table
-- index on `authorId`
 - Sequelize `belongsTo` `Users` association
 - Sequelize `hasMany` `Ingredients` association
 - Sequelize `hasMany` `Ratings` association
@@ -66,7 +64,7 @@ Schema for PostgresQL using Sequelize ORM
 |:------------------|:---------:|:-------------------------------|
 |`id`              | integer    | not null, primary key          |
 |`userId`          | integer    | not null, foreign key          |
-|`content`         | text       | not null                       |
+|`content`         | text       |                      |
 |`starRating`      | integer    | not null, min 1, max 5         |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
