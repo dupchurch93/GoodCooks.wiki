@@ -1,4 +1,4 @@
-#GoodCooks Post RESTful HTML Routes
+# GoodCooks Post RESTful HTML Routes
 
 | Path              |HTTP Verb  | Meaning                   |
 |:------------------|:---------:|:--------------------------|
@@ -10,7 +10,7 @@
 | /recipes/5/     | PUT/PATCH(HTML-POST)  |Update a recipe with the id of 5  |
 | /recipes/5/delete      | DELETE(HTML-POST)  | Delete a recipe with the id of 5 |
 
-#GoodCooks Post RESTful API Routes
+# GoodCooks Post RESTful API Routes
 | Path              |HTTP Verb  | Meaning                   |
 |:------------------|:---------:|:--------------------------|
 | /api/recipes        | GET   | Show a page of recipes     |
