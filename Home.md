@@ -5,3 +5,5 @@ Welcome to the GoodCooks wiki!
 [User Stories](./user-stories)
 
 [Database Schema](./database-schema)
+
+[API Documentation](./api-documentation)
