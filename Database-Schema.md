@@ -50,18 +50,28 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `belongsToMany` `Recipes` through `CupboardRecipes` as `savedCupboards` association 
 
 
-##Cupboard_Recipes (Join Table)
+## `Cupboard_Recipes` (Join Table)
 
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
-|`id`              | integer    | not null, primary key |
-|`cupboardId`      | integer    | not null, foreign key |
-|`recipeId`        | integer    | not null, foreign key|
+|`id`               | integer   | not null, primary key          |
+|`cupboardId`       | integer   | not null, foreign key          |
+|`recipeId`         | integer   | not null, foreign key          |
 
 
-##Ratings
+## `Ratings`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
-|`id`              | integer    | not null, primary key |
-|`userId`      | integer    | not null, foreign key |
-|`recipeId`        | integer    | not null, foreign key |
+|`id`              | integer    | not null, primary key          |
+|`userId`          | integer    | not null, foreign key          |
+|`recipeId`        | integer    | not null, foreign key          |
+|`content`         | text       | not null                       |
+|`starRating`      | integer    | not null, min 1, max 5         |
+
+## `Recipe_Ratings` (Join Table)
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+|`id`               | integer   | not null, primary key          |
+|`ratingdId`        | integer   | not null, foreign key          |
+|`recipeId`         | integer   | not null, foreign key          |
