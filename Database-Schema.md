@@ -1,4 +1,5 @@
 Schema for PostgresQL using Sequelize ORM
+![Schema]
 
 ## `Users`
 
