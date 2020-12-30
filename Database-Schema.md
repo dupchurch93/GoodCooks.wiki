@@ -16,7 +16,7 @@ Schema for PostgresQL using Sequelize ORM
 - unique index on `email`
 - Sequelize `hasMany` `Recipes` association
 - Sequelize `hasMany` `Reviews` association
-  
+
 ## `Recipes`
 
 | column name          | data type | details                        |
@@ -48,7 +48,7 @@ Schema for PostgresQL using Sequelize ORM
 | `updatedAt`       | datetime  | not null                       |
 
 - `userId` references `Users` table`
-- Sequelize `belongsToMany` `Recipes` through `CupboardRecipes` as `savedCupboards` association 
+- Sequelize `belongsToMany` `Recipes` through `CupboardRecipes` as `savedCupboards` association
 
 
 ## `Cupboard_Recipes` (Join Table)
@@ -58,6 +58,7 @@ Schema for PostgresQL using Sequelize ORM
 |`id`               | integer   | not null, primary key          |
 |`cupboardId`       | integer   | not null, foreign key          |
 |`recipeId`         | integer   | not null, foreign key          |
+|`isCooked`         | boolean   | not null                       |
 
 
 ## `Ratings`
