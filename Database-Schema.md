@@ -15,7 +15,6 @@ Schema for PostgresQL using Sequelize ORM
 - unique index on `email`
 - Sequelize `hasMany` `Recipes` association
 - Sequelize `hasMany` `Reviews` association
-- Sequelize `belongsToMany` `Recipes` through `Ratings` as `ReviewedRecipes` association
   
 ## `Recipes`
 
@@ -35,27 +34,34 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `belongsTo` `Users` association
 - Sequelize `hasMany` `Ingredients` association
 - Sequelize `hasMany` `Ratings` association
+- Sequelize `belongsToMany` `Cupboards` through `CupboardRecipes`
 
-
-
-## `Likes`
+## `Cupboard`
 
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `userId`          | integer   | not null, indexed, foreign key |
-| `chirpId`         | integer   | not null, indexed, foreign key |
+| `name`            | string    | not null, indexed, foreign key |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
-- `userId` references `Users` table
-- `chirpId` references `Chirps` table
-- unique index on `[chirpId, userId]`
-- Sequelize `belongsTo` `Users` association
-- Sequelize `belongsTo` `Chirps` association
+- `userId` references `Users` table`
+- Sequelize `belongsToMany` `Recipes` through `CupboardRecipes` as `savedCupboards` association 
 
-> unique index on `[chirpId, userId]` will only not allow a chirp to be liked by
-the same user more than once.
 
-> We don't need a separate index for `chirpId` or `userId` because the index
-on `[chirpId, userId]` adds it for us.
+##Cupboard_Recipes (Join Table)
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+|`id`              | integer    | not null, primary key |
+|`cupboardId`      | integer    | not null, foreign key |
+|`recipeId`        | integer    | not null, foreign key|
+
+
+##Ratings
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+|`id`              | integer    | not null, primary key |
+|`userId`      | integer    | not null, foreign key |
+|`recipeId`        | integer    | not null, foreign key |
