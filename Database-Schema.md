@@ -64,9 +64,10 @@ Schema for PostgresQL using Sequelize ORM
 |:------------------|:---------:|:-------------------------------|
 |`id`              | integer    | not null, primary key          |
 |`userId`          | integer    | not null, foreign key          |
-|`recipeId`        | integer    | not null, foreign key          |
 |`content`         | text       | not null                       |
 |`starRating`      | integer    | not null, min 1, max 5         |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
 
 ## `Recipe_Ratings` (Join Table)
 
