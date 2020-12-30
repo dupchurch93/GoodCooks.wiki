@@ -1,4 +1,5 @@
 Schema for PostgresQL using Sequelize ORM
+![Database Schema Image](https://dbdiagram.io/embed/5febc6549a6c525a03bca5b9)
 [[images/goodCooksSchema2.png]]
 
 ## `Users`
