@@ -68,6 +68,9 @@ Schema for PostgresQL using Sequelize ORM
 | `createdAt`  | datetime  | not null               |
 | `updatedAt`  | datetime  | not null               |
 
+- content is allowed to be null so users can add star ratings without reviews
+- starRating is required
+
 ## `Recipe_Ratings` (Join Table)
 
 | column name | data type | details               |
