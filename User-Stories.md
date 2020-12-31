@@ -46,29 +46,7 @@ a form**, so that I can **access my private information**.
    - **When** I try to navigate to the homepage at the `/` route
    - **Then** I will be redirected to the `/login` route
 
-### Acceptance Criteria
 
-1. **Given** that I'm a logged-out user and
-   - **When** I'm on the `/login` route
-   - **Then** there will be a login form with an email and password field and a
-     "Login" button to submit the form.
-2. **When** I try to fill out the form with an invalid email and password
-   combination and press Enter or press the "Login" button
-   - **Then** at the top of the form, I will see a red message
-     `Invalid Login :( please try again.`
-3. **When** I try to fill out the form with an email that doesn't exist in the
-   system and press Enter or press the "Login" button
-   - **Then** at the top of the form, I will see a red message
-     `Invalid Login :( please try again.`
-4. **When** I try to fill out the form with a valid email and password and press
-   press Enter or press the "Login" button
-   - **Then** I will be redirected to the homepage at the `/` route.
-5. **Given** that I am a logged-in user
-   - **When** I refresh the homepage at the `/` route
-   - **Then** I will still be logged in
-6. **Given** that I am a logged-out user
-   - **When** I try to navigate to the homepage at the `/` route
-   - **Then** I will be redirected to the `/login` route
 
 ## Signup
 
@@ -123,59 +101,159 @@ on this device**.
 
 ...Questions and Acceptance Criteria
 
-## See all the Chirps
+## See all the Recipes
 
-As a **logged-in user**, I want to **see all the chirps that users have made
-in Bluebird as a list on the homepage**, so that I can **see what are on other
-users' minds**.
+As a **logged-in user**, I want to **see all the recipes in GoodCooks**, so that I can **view individual recipes, rate recipes, and save recipes**.
 
-...Questions and Acceptance Criteria
+### Questions
+- Will the user need to be logged in to see the recipes?
+  - Users can see recipes whether logged in or logged out
+- What routes should we use for viewing all the recipes?
+  - User will view all recipes at the `/recipes` route
+- What will happen when the user clicks on a recipe?
+  - User will be directed to the `recipe/:id` route for the recipe
+- What happens when the user saves the recipe?
+  - The recipe is added the `To Cook` cupboard
+- What route will this call when the user saves the recipe?
+  - This will call the `POST /api/recipes/:id/cupboard/toCook` route
+- What happens if the recipe is already saved in the `To Cook` or `Cooked` cupboards?
+  - The button would display which cupboard was already located and display a drop down if they wished to change it
+- What happens when the user leaves a rating for a recipe?
+  - The recipe will have a rating added to it for the number of stars the user clicks
+- What route will this call when the user rates the recipe?
+  - This will call the `POST /api/recipes/:id/ratings/` route
+- What happens if the has already rated the recipe?
+  - The user's current rating will be displayed next to the recipe and they can edit it if they choose to
 
-## Create a Chirp
+### Acceptance Criteria
 
-As a **logged-in user**, I want to **create a chirp via a form at the top of the
-homepage**, so that I can **tell others my current thoughts**.
+1. **Given** that I'm a user who has not signed up yet and
+   - **When** I'm on the `/recipes` route
+   - **Then** there will be recipes to view, but I will not be able to rate or save recipes.
+2. **When** I click on a recipe link
+   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
+3. **When** I try to save or rate a recipe
+   - **Then** there will be a popup message that say `Please login or sign up in order to save or rate recipes`.
+3. **Given** that I am a user that is logged in
+   - **When** I click on a recipe link
+   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
+4. **When** I try to save a recipe
+   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
 
-...Questions and Acceptance Criteria
+## Create a Rating
 
-## Edit a Chirp
+As a **logged-in user**, I want to **create a rating via a form at the bottom of the
+recipe page**, so that I can **tell others my thoughts on the recipe**.
 
-As a **logged-in user**, I want to **be able to edit my own chirp that I created
+### Questions
+
+- Will the user need to provide a star rating and a text rating?
+  - No. Only a star rating is required. The user may leave the text field blank.
+- How can a user leave a rating?
+  - The user can leave just a star rating by clicking the stars below each recipe, or leave a full review.
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who is logged in and
+   - **When** I'm on the `/recipes/:id` route
+   - **Then** there will be five empty stars to give a rating and/or a button to submit a full review.
+2. **When** I try to leave a review without providing a star rating
+   - **Then** at the top of the form, I will see a red message
+     `A star rating is required to submit a rating.`
+3. **Given** that I have already left a review on a recipe
+    **When** I try to update the review and
+    **When** I am on the `/recipes/:id/ratings`
+      - **Then** I will see an edit button that reads
+        `Edit your rating.`
+
+## Edit a Rating
+
+As a **logged-in user**, I want to **be able to edit my own rating that I created
 and show others that I edited it**, so that I can **better convey my thoughts
 and let others know that my thoughts may have changed**.
 
-As a **logged-in user**, I want to **see if chirps that other users made have
+As a **logged-in user**, I want to **see if ratings that other users made have
 been edited**, so that I can **see if there was a difference in their original
-chirp**.
+rating**.
 
-...Questions and Acceptance Criteria
+  ### Questions
 
-## Delete a Chirp
+  - What if the user already has a review written?
+    - A user can update their star rating and written review.
+  - What if the user has a star rating but no text rating?
+    - A user may update their rating, which includes adding text.
+  - What is the user deletes all their text?
+    - A user can remove their text review
+  - What if a user wants to remove their star rating?
+    - A star rating is required; if the user wants to remove the star rating they must
+      delete their rating entirely.
+
+  ### Acceptance Criteria
+
+    1. **Given** that I'm a user who is logged in and
+      - **When** I'm on the `/recipes/:id/ratings` route
+      - **Then** there will be my previous star rating displayed under the recipe.
+    2. **When** I try to change my star rating on the recipe
+      - **Then** I will see the star rating change in the UI as I hover
+          over the new score and
+        **Then** I will see a success message
+        `Star rating updated.`
+    3. **Given** that I have already left a review on a recipe
+        **When** I am on the `/recipes/:id` or `/profile/ratings`
+        **When** I want to edit my rating
+          - **Then** I will see an edit button that reads
+            `Edit your rating.`
+    4. **Given** that I have already left a review on a recipe
+        **When** I am on the `/recipes/:id` or `/profile/ratings`
+        **When** I have submitted my updated rating
+          - **Then** I will see my rating successfully updated with an edited flag and the message
+            `Rating sucessfully updated.` or an `error`
+
+## Delete a Rating
 
 As a **logged-in user**, I want to **be able to delete my own chirp**, so that I
 can **retract my thoughts from the rest of the users so none of the users in
 Bluebird can see it anymore, including myself**.
 
-...Questions and Acceptance Criteria
+ ### Questions
 
-## Like a Chirp
+  - What if a user wants to remove only their star rating?
+    - A star rating is required; if the user wants to remove the star rating they must
+      delete their rating entirely.
+  - Is this action recoverable?
+    - No, this action is permanent, and the
+
+## Save a Recipe to a Cupboard
 
 As a **logged-in user**, I want to **be able to like a chirp**, so that I
 can **convey my appreciation for a chirp to all other users**.
 
 ...Questions and Acceptance Criteria
 
-## Unlike a Chirp
+## Move a Recipe to another Cupboard
 
-As a **logged-in user**, I want to **be able to unlike a chirp**, so that I
-can **retract my appreciation for a chirp to all the other users**.
+As a **logged-in user**, I want to **be able to like a chirp**, so that I
+can **convey my appreciation for a chirp to all other users**.
 
 ...Questions and Acceptance Criteria
 
-## See number of likes for a Chirp
+## Favorite a Recipe
 
-As a **logged-in user**, I want to **be able to see the number of likes for a
-single chirp**, so that I can **see how many other users liked this chirp**.
+As a **logged-in user**, I want to **mark a recipe as favorite**, so that I
+can **mark this as a good recipe and one to use at a later date**.
+
+- What happens when the user clicks the favorite button?
+  - The recipe is marked as a favorite and saved in the `saved` cupboard
+- What happens if the recipe is already in the `saved` cupboard?
+  - The recipe is updated to show favorited as true
+
+
+
+
+## Unfavorite a Recipe
+
+As a **logged-in user**, I want to **be able to unlike a chirp**, so that I
+can **retract my appreciation for a chirp to all the other users**.
 
 ...Questions and Acceptance Criteria
 

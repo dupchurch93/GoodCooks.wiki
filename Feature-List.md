@@ -7,12 +7,13 @@
    - Users can create new account
    - Users can sign into their account
    - Users can only use application features after logging in (cooks and cupboards)
-## 3. Cooks (Books)
+## 3. Recipes (Books)
    - Logged in users can save recipes when logged in
    - Users can view recipes whether logged in or logged out
+   - Users can mark recipes as favorite
 ## 4. Cupboard (Bookshelves)
    - Users can add/delete recipes to their cupboards
-## 5. Reviews/Rating
+## 5. Ratings
    - Users can rate/review recipes on a 5 star scale
    - Users can leave text reviews along with the rating
    - Users can edit/delete their reviews

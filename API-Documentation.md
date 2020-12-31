@@ -207,12 +207,12 @@ otherwise. -->
 
 ---
 
-### Create a Review
+### Create a Rating
 
-Creates a new review for the current user, **requires authentication with a
+Creates a new rating for the current recipe, **requires authentication with a
 cookie**
 
-#### `POST /recipes/:id/reviews/`
+#### `POST /recipes/:id/ratings/`
 
 #### Body Parameters
 
@@ -227,14 +227,30 @@ cookie**
 Returns the created [review object](#review-object) if successful, and returns an
 error otherwise.
 
+#### `POST api/recipes/:id/ratings/`
+A separate API route for "quick rating" a recipe using the 5-stars icons under the recipe
+
+#### Body/Path Parameters
+
+| Parameter     |        Type          | Description                                   | Notes    |
+| :------------ | :------------------: | :-------------------------------------------- | :------- |
+| `starRating`  | non-empty `integer`  | rating for the `recipe` being reviewed        | required |
+| `id`          |    `integer`         | id of the `recipe` to be rated                | required |
+
+
+#### Returns
+
+Returns the created [review object](#review-object) if successful, and returns an
+error otherwise.
+
 ---
 
-### Edit a Review
+### Edit a Rating
 
-Creates a current review for the current user, **requires authentication with a
+Edits the current rating for the current recipe, **requires authentication with a
 cookie**
 
-#### `PUT /recipes/:id/reviews/`
+#### `PUT /recipes/:id/ratings/`
 
 #### Body Parameters
 
@@ -246,17 +262,17 @@ cookie**
 
 #### Returns
 
-Returns the edited [review object](#review-object) if successful, and returns an
+Returns the edited [rating object](#review-object) if successful, and returns an
 error otherwise.
 
 ---
 
-### Delete a Review
+### Delete a Rating
 
-Deletes a review for the current user, **requires authentication with a
+Deletes a rating for the current user, **requires authentication with a
 cookie**
 
-#### `DELETE /recipes/:id/reviews/`
+#### `DELETE /recipes/:id/ratings/`
 
 #### Body Parameters
 
