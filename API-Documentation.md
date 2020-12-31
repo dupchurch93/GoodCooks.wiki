@@ -162,7 +162,7 @@ otherwise.
 Endpoints for the `Ratings` resource:
 
 - [Retrieve All Ratings For A Recipe](#retrieve-all-Ratings) - `GET /api/recipes/id/Ratings`
-- [Retrieve a Single Rating](#retrieve-a-single-Rating) - `GET //Ratings/:id`
+- [Retrieve a Single Rating](#retrieve-a-single-Rating) - `GET /Ratings/:id`
 
 ---
 
