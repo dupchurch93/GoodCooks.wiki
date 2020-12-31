@@ -10,10 +10,8 @@
 ## 3. Cooks (Books)
    - Logged in users can save recipes when logged in
    - Users can view recipes whether logged in or logged out
-   - Logged in users can create recipes to share
 ## 4. Cupboard (Bookshelves)
    - Users can add/delete recipes to their cupboards
-   - Users can create/delete cupboards
 ## 5. Reviews/Rating
    - Users can rate/review recipes on a 5 star scale
    - Users can leave text reviews along with the rating
