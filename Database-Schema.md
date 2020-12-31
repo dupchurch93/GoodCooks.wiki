@@ -54,7 +54,6 @@ Schema for PostgresQL using Sequelize ORM
 | `id`         |  integer  | not null, primary key |
 | `cupboardId` |  integer  | not null, foreign key |
 | `recipeId`   |  integer  | not null, foreign key |
-| `isCooked`   |  boolean  | not null              |
 
 ## `Ratings`
 

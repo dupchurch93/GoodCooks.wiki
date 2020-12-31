@@ -74,7 +74,7 @@ Endpoints for the `Recipes` resource:
 
 Retrieves all the Recipes
 
-#### `GET /Recipes`
+#### `GET /recipes`
 
 #### Query Parameters
 
@@ -82,7 +82,7 @@ Filters
 
 | Parameter | Type     | Description                                                           | Notes                               |
 | :-------- | :------- | :-------------------------------------------------------------------- | :---------------------------------- |
-| `limit`   | `number` | `limit` of how many Recipes can be retrieved at one time               | optional, default of 20, max of 100 |
+| `limit`   | `number` | `limit` of how many Recipes can be retrieved at one time              | optional, default of 20, max of 100 |
 | `cursor`  | `number` | a `cursor` for use in pagination, starting point of the list returned | optional                            |
 
 #### Returns
@@ -96,12 +96,12 @@ an error otherwise
 
 Retrieves a single Recipe with the specified id
 
-#### `GET /Recipes/:id`
+#### `GET /recipes/:id`
 
 #### Path Parameters
 
-| Parameter | Type | Description                   | Notes    |
-| :-------- | :--- | :---------------------------- | :------- |
+| Parameter | Type | Description                    | Notes    |
+| :-------- | :--- | :----------------------------- | :------- |
 | `id`      | `ID` | `id` of the Recipe to retrieve | required |
 
 #### Returns
@@ -122,7 +122,7 @@ Endpoints for the `Cupboards` resource:
 
 Retrieves all the Cupboards
 
-#### `GET /Cupboards`
+#### `GET /cupboards`
 
 #### Query Parameters
 
@@ -130,7 +130,7 @@ Filters
 
 | Parameter | Type     | Description                                                           | Notes                               |
 | :-------- | :------- | :-------------------------------------------------------------------- | :---------------------------------- |
-| `limit`   | `number` | `limit` of how many Cupboards can be retrieved at one time               | optional, default of 20, max of 100 |
+| `limit`   | `number` | `limit` of how many Cupboards can be retrieved at one time            | optional, default of 20, max of 100 |
 | `cursor`  | `number` | a `cursor` for use in pagination, starting point of the list returned | optional                            |
 
 #### Returns
@@ -144,12 +144,12 @@ an error otherwise
 
 Retrieves a single Cupboard with the specified id
 
-#### `GET /Cupboards/:id`
+#### `GET /cupboards/:id`
 
 #### Path Parameters
 
-| Parameter | Type | Description                   | Notes    |
-| :-------- | :--- | :---------------------------- | :------- |
+| Parameter | Type | Description                      | Notes    |
+| :-------- | :--- | :------------------------------- | :------- |
 | `id`      | `ID` | `id` of the Cupboard to retrieve | required |
 
 #### Returns
@@ -168,9 +168,9 @@ Endpoints for the `Ratings` resource:
 
 ### Retrieve All Ratings
 
-Retrieves all the Ratings
+Retrieves all the Ratings. API route.
 
-#### `GET /Ratings`
+#### `GET /api/recipes/:id/ratings`
 
 #### Query Parameters
 
@@ -178,7 +178,7 @@ Filters
 
 | Parameter | Type     | Description                                                           | Notes                               |
 | :-------- | :------- | :-------------------------------------------------------------------- | :---------------------------------- |
-| `limit`   | `number` | `limit` of how many Ratings can be retrieved at one time               | optional, default of 20, max of 100 |
+| `limit`   | `number` | `limit` of how many Ratings can be retrieved at one time              | optional, default of 20, max of 100 |
 | `cursor`  | `number` | a `cursor` for use in pagination, starting point of the list returned | optional                            |
 
 #### Returns
@@ -186,7 +186,7 @@ Filters
 Returns an array of [Rating object](#Rating-object)s if successful, and returns
 an error otherwise
 
----
+<!-- ---
 
 ### Retrieve a Single Rating
 
@@ -203,4 +203,124 @@ Retrieves a single Rating with the specified id
 #### Returns
 
 Returns a [Rating object](#Rating-object) if successful, and returns an error
-otherwise.
+otherwise. -->
+
+---
+
+### Create a Review
+
+Creates a new review for the current user, **requires authentication with a
+cookie**
+
+#### `POST /recipes/:id/reviews/`
+
+#### Body Parameters
+
+| Parameter     |        Type          | Description                                   | Notes    |
+| :------------ | :------------------: | :-------------------------------------------- | :------- |
+| `starRating`  | non-empty `integer`  | rating for the `recipe` being reviewed        | required |
+| `content`     |    `text`            | review of the `recipe`                        |          |
+
+
+#### Returns
+
+Returns the created [review object](#review-object) if successful, and returns an
+error otherwise.
+
+---
+
+### Edit a Review
+
+Creates a current review for the current user, **requires authentication with a
+cookie**
+
+#### `PUT /recipes/:id/reviews/`
+
+#### Body Parameters
+
+| Parameter     |          Type         | Description                               | Notes    |
+| :------------ | :-------------------: | :---------------------------------------- | :------- |
+| `starRating`  | non-empty `integer`   | rating for the `recipe` being reviewed    | required |
+| `content`     |         `text`        | review of the `recipe`                    |          |
+
+
+#### Returns
+
+Returns the edited [review object](#review-object) if successful, and returns an
+error otherwise.
+
+---
+
+### Delete a Review
+
+Deletes a review for the current user, **requires authentication with a
+cookie**
+
+#### `DELETE /recipes/:id/reviews/`
+
+#### Body Parameters
+
+| Parameter      |        Type         | Description                               | Notes    |
+| :------------- | :-----------------: | :---------------------------------------- | :------- |
+| `starRating`   | non-empty `integer` | rating for the `recipe` being reviewed    | required |
+| `content`      | `text`              | review of the `recipe`                    |          |
+
+
+#### Returns
+
+Returns a [success message](#success-message) if successful, and returns an
+error otherwise.
+
+---
+
+#### Add Recipe to Cupboard
+Adds the recipe to the specified cupboard. Creates an instance in the Cupboard_Recipes join table.
+
+#### `POST /api/recipes/:id/cupboards/:cupboardName`
+
+#### Path Parameters
+| Parameter       | Type     | Description                                              | Notes    |
+| :-------------- | :------- | :------------------------------------------------------- | :------- |
+| `id`            | `ID`     | `id` of the recipe to add                                | required |
+| `cupboardName`  | `string` | `name` of the cupboard that the recipe is being added to | required |
+
+#### Returns
+Returns the a [success message](#success-message) if successful, and returns an
+error otherwise.
+
+---
+
+#### Delete Recipe from Cupboard
+Deletes the recipe from the specified cupboard
+
+#### `DELETE /api/recipes/:id/cupboards/:cupboardName`
+
+#### Path Parameters
+| Parameter       | Type     | Description                                                | Notes    |
+| :-------------- | :------- | :--------------------------------------------------------- | :------- |
+| `id`            | `ID`     | `id` of the recipe to delete                               | required |
+| `cupboardName`  | `string` | `name` of the cupboard that the recipe is being deleted to | required |
+
+#### Returns
+Returns the a [success message](#success-message) if successful, and returns an
+error otherwise.
+
+---
+
+#### Switch Recipe from Cupboard to another
+Changes the cupboard that the recipe is in.
+
+#### `PUT /api/recipes/:id/cupboards/:cupboardName`
+
+#### Path Parameters
+| Parameter       | Type     | Description                                                | Notes    |
+| :-------------- | :------- | :--------------------------------------------------------- | :------- |
+| `id`            | `ID`     | `id` of the recipe to move                                 | required |
+| `cupboardName`  | `string` | `name` of the cupboard that the recipe is being moved to   | required |
+
+#### Returns
+Returns the a [success message](#success-message) if successful, and returns an
+error otherwise.
+
+
+---

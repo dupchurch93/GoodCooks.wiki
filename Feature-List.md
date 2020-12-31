@@ -15,6 +15,7 @@
 ## 5. Reviews/Rating
    - Users can rate/review recipes on a 5 star scale
    - Users can leave text reviews along with the rating
+   - Users can edit/delete their reviews
 ## 6. Cooked Status (Read Status)
    - Users can mark recipes as to cook or have cooked
 ## 7. Production README
@@ -35,4 +36,3 @@
    - Show top rated recipes, authors, etc.
 ## 11. Recommendations
    - Recommend recipes for users based on highly rated recipes
-
