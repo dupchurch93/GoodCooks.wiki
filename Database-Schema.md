@@ -15,7 +15,7 @@ Schema for PostgresQL using Sequelize ORM
 - unique index on `username`
 - unique index on `email`
 - Sequelize `hasMany` `Recipes` association
-- Sequelize `hasMany` `Reviews` association
+- Sequelize `hasMany` `Ratings` association
 
 ## `Recipes`
 
