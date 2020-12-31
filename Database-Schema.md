@@ -30,10 +30,9 @@ Schema for PostgresQL using Sequelize ORM
 | `createdAt`    | datetime  | not null              |
 | `updatedAt`    | datetime  | not null              |
 
-- Sequelize `belongsTo` `Users` association
-- Sequelize `hasMany` `Ingredients` association
 - Sequelize `hasMany` `Ratings` association
 - Sequelize `belongsToMany` `Cupboards` through `CupboardRecipes`
+- Sequelize `belongsToMany` `Ratings` through `Recipe_Ratings` as `rated_Recipes` association
 
 ## `Cupboard`
 
@@ -70,6 +69,7 @@ Schema for PostgresQL using Sequelize ORM
 
 - `content` is allowed to be null so users can add star ratings without reviews
 - `starRating` is required for any `Rating`
+- Sequelize `belongsToMany` `Recipes` through `Recipe_Ratings` as `rated_Recipes` association
 
 ## `Recipe_Ratings` (Join Table)
 
