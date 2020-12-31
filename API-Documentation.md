@@ -179,3 +179,51 @@ Retrieves a single Cupboard with the specified id
 
 Returns a [Cupboard object](#Cupboard-object) if successful, and returns an error
 otherwise.
+
+## Ratings
+
+Endpoints for the `Ratings` resource:
+
+- [Retrieve All Ratings For A Recipe](#retrieve-all-Ratings) - `GET /api/recipes/id/Ratings`
+- [Retrieve a Single Rating](#retrieve-a-single-Rating) - `GET //Ratings/:id`
+
+---
+
+### Retrieve All Ratings
+
+Retrieves all the Ratings
+
+#### `GET /Ratings`
+
+#### Query Parameters
+
+Filters
+
+| Parameter | Type     | Description                                                           | Notes                               |
+| :-------- | :------- | :-------------------------------------------------------------------- | :---------------------------------- |
+| `limit`   | `number` | `limit` of how many Ratings can be retrieved at one time               | optional, default of 20, max of 100 |
+| `cursor`  | `number` | a `cursor` for use in pagination, starting point of the list returned | optional                            |
+
+#### Returns
+
+Returns an array of [Rating object](#Rating-object)s if successful, and returns
+an error otherwise
+
+---
+
+### Retrieve a Single Rating
+
+Retrieves a single Rating with the specified id
+
+#### `GET /Ratings/:id`
+
+#### Path Parameters
+
+| Parameter | Type | Description                   | Notes    |
+| :-------- | :--- | :---------------------------- | :------- |
+| `id`      | `ID` | `id` of the Rating to retrieve | required |
+
+#### Returns
+
+Returns a [Rating object](#Rating-object) if successful, and returns an error
+otherwise.
