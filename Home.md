@@ -7,3 +7,5 @@ Welcome to the GoodCooks wiki!
 [Database Schema](./database-schema)
 
 [API Documentation](./api-documentation)
+
+[Frontend Routes](./frontend-routes)
