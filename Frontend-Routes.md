@@ -4,17 +4,19 @@ User-facing routes
 
 Log In Page
 
-### API Routes Used
+### Routes Used
 
-- [`POST /api/session`](./API-Documentation#sign-up)
+- [`GET /users/login`]
+- [`POST/users/login`]
 
-## `/signup`
+## `/register`
 
-Sign Up page
+Registration page
 
-### API Routes Used
+### Routes Used
 
-- [`POST /api/users`](./API-Documentation#sign-up)
+- [`GET /users/register`]
+- [`POST /users/register`]
 
 ## `/home`
 
