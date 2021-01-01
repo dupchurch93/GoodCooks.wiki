@@ -140,6 +140,38 @@ As a **logged-in user**, I want to **see all the recipes in GoodCooks**, so that
 4. **When** I try to save a recipe
    - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
 
+## Add recipe to a Cupboard
+As a user, I want to be able to add a recipe to my cupboard.
+
+### Questions
+- Will the the user need to be logged in to see their cupboards?
+  - Yes
+- How many cupboards will a user have?
+  - The user will have 3 cupboards: cooked, uncooked, favorited
+- How can a user add a cupboard?
+  - The user will just need to push a button that says something along the lines of "Add to Cupboard".
+
+### Acceptance Criteria
+
+1. **Given** that I'm a **logged-in user**, and
+   - **When** I'm on the  route `/recipes/:id`
+   - **Then** there will be a button to add the recipe to a cupboard
+1
+## Delete recipe from a Cupboard
+As a **logged-in user**, I want to be able to delete a recipe to my cupboard.
+
+### Questions
+- What routes should use to add recipes to a cupboard?
+  - adding later
+- Is this action recoverable?
+  - yes, recipes can be added back to a users cupboard
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who is logged in and
+   - **When** I'm on the  route `GET /cupboards/:id`
+   - **Then** there will be a button to delete the recipe from a cupboard
+
 ## Create a Rating
 
 As a **logged-in user**, I want to **create a rating via a form at the bottom of the
