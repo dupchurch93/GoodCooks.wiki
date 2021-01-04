@@ -51,7 +51,7 @@ a form**, so that I can **access my private information**.
 ## Signup
 
 As an **unauthorized user**, I want to **be able to sign up for the website
-via a signup form**, so that I can **access Bluebird**.
+via a signup form**, so that I can **access GoodCooks**.
 
 ### Questions
 
@@ -86,9 +86,9 @@ via a signup form**, so that I can **access Bluebird**.
 
 ## Demo User
 
-As a **first-time user who just wants to demo Bluebird**, I want to **be able to
+As a **first-time user who just wants to demo GoodCooks**, I want to **be able to
 try out the site with a demo user login via a single button click on the login
-and signup form**, so that I can **access Bluebird without having to go through
+and signup form**, so that I can **access GoodCooks without having to go through
 the trouble of creating a new account**.
 
 ...Questions and Acceptance Criteria
@@ -245,7 +245,7 @@ rating**.
 
 As a **logged-in user**, I want to **be able to delete my own rating**, so that I
 can **retract my thoughts from the rest of the users so none of the users in
-Bluebird can see it anymore, including myself**.
+GoodCooks can see it anymore, including myself**.
 
  ### Questions
 
@@ -293,7 +293,7 @@ can **retract my appreciation for a recipe to all the other users**.
 
 As a **logged-in user**, I want to **be able to see all the recipes that I
 created**, so that I can **browse through all my thoughts I shared with the
-other users on Bluebird**.
+other users on GoodCooks**.
 
 As a **logged-in user**, I want to **be able to see all the recipes for a single
 user other than myself**, so that I can **browse through all the thoughts for
