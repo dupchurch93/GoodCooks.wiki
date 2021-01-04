@@ -243,7 +243,7 @@ rating**.
 
 ## Delete a Rating
 
-As a **logged-in user**, I want to **be able to delete my own chirp**, so that I
+As a **logged-in user**, I want to **be able to delete my own rating**, so that I
 can **retract my thoughts from the rest of the users so none of the users in
 Bluebird can see it anymore, including myself**.
 
@@ -257,15 +257,15 @@ Bluebird can see it anymore, including myself**.
 
 ## Save a Recipe to a Cupboard
 
-As a **logged-in user**, I want to **be able to like a chirp**, so that I
-can **convey my appreciation for a chirp to all other users**.
+As a **logged-in user**, I want to **be able to like a recipe**, so that I
+can **convey my appreciation for a recipe to all other users**.
 
 ...Questions and Acceptance Criteria
 
 ## Move a Recipe to another Cupboard
 
-As a **logged-in user**, I want to **be able to like a chirp**, so that I
-can **convey my appreciation for a chirp to all other users**.
+As a **logged-in user**, I want to **be able to like a recipe**, so that I
+can **convey my appreciation for a recipe to all other users**.
 
 ...Questions and Acceptance Criteria
 
@@ -284,17 +284,17 @@ can **mark this as a good recipe and one to use at a later date**.
 
 ## Unfavorite a Recipe
 
-As a **logged-in user**, I want to **be able to unlike a chirp**, so that I
-can **retract my appreciation for a chirp to all the other users**.
+As a **logged-in user**, I want to **be able to unlike a recipe**, so that I
+can **retract my appreciation for a recipe to all the other users**.
 
 ...Questions and Acceptance Criteria
 
 ## User Profile Page
 
-As a **logged-in user**, I want to **be able to see all the chirps that I
+As a **logged-in user**, I want to **be able to see all the recipes that I
 created**, so that I can **browse through all my thoughts I shared with the
 other users on Bluebird**.
 
-As a **logged-in user**, I want to **be able to see all the chirps for a single
+As a **logged-in user**, I want to **be able to see all the recipes for a single
 user other than myself**, so that I can **browse through all the thoughts for
 the user that I'm interested in knowing more about at the moment**.
