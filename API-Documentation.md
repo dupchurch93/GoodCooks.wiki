@@ -63,10 +63,10 @@ HTTP-only auth cookie, and returns an error otherwise.
 
 ## Recipes
 
-Endpoints for the `Recipes` resource:
+Endpoints for the `recipes` resource:
 
-- [Retrieve All Recipes](#retrieve-all-Recipes) - `GET /Recipes`
-- [Retrieve a Single Recipe](#retrieve-a-single-Recipe) - `GET /Recipes/:id`
+- [Retrieve All Recipes](#retrieve-all-Recipes) - `GET /recipes`
+- [Retrieve a Single Recipe](#retrieve-a-single-Recipe) - `GET /recipes/:id`
 
 ---
 
