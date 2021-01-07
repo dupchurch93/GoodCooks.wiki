@@ -1,5 +1,5 @@
 Schema for PostgresQL using Sequelize ORM
-[[images/GoodCooks.png]]
+[[images/GoodCooksSchema.png]]
 
 ## `Users`
 
@@ -49,13 +49,13 @@ Schema for PostgresQL using Sequelize ORM
 
 ## `Cupboard_Recipes` (Join Table)
 
-| column name  | data type | details               |
-| :----------- | :-------: | :-------------------- |
-| `id`         |  integer  | not null, primary key |
-| `cupboardId` |  integer  | not null, foreign key |
-| `recipeId`   |  integer  | not null, foreign key |
-| `cooked`   |  boolean  | not null, default false |
-| `favorited`   |  boolean  | not null, default false |
+| column name  | data type | details                 |
+| :----------- | :-------: | :---------------------- |
+| `id`         |  integer  | not null, primary key   |
+| `cupboardId` |  integer  | not null, foreign key   |
+| `recipeId`   |  integer  | not null, foreign key   |
+| `cooked`     |  boolean  | not null, default false |
+| `favorited`  |  boolean  | not null, default false |
 
 ## `Ratings`
 
