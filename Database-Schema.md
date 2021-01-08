@@ -15,7 +15,7 @@ Schema for PostgresQL using Sequelize ORM
 - unique index on `username`
 - unique index on `email`
 - Sequelize `hasMany` `Recipes` association
-- Sequelize `hasMany` `Ratings` association
+- Sequelize `hasMany` `Cupboard` association
 
 ## `Recipes`
 
@@ -32,7 +32,7 @@ Schema for PostgresQL using Sequelize ORM
 
 - Sequelize `hasMany` `Ratings` association
 - Sequelize `belongsToMany` `Cupboards` through `CupboardRecipes`
-- Sequelize `belongsToMany` `Ratings` through `Recipe_Ratings` as `rated_Recipes` association
+- Sequelize `hasMany` `Ratings` 
 
 ## `Cupboard`
 
@@ -65,17 +65,14 @@ Schema for PostgresQL using Sequelize ORM
 | `userId`     |  integer  | not null, foreign key  |
 | `content`    |   text    |                        |
 | `starRating` |  integer  | not null, min 1, max 5 |
+| `recipeId`   |  integer  | not null, foreign key |
 | `createdAt`  | datetime  | not null               |
 | `updatedAt`  | datetime  | not null               |
 
 - `content` is allowed to be null so users can add star ratings without reviews
 - `starRating` is required for any `Rating`
-- Sequelize `belongsToMany` `Recipes` through `Recipe_Ratings` as `rated_Recipes` association
+- Sequelize `belongsTo` `Recipes`
+- Sequelize `belongsTo` `Users` 
 
-## `Recipe_Ratings` (Join Table)
 
-| column name | data type | details               |
-| :---------- | :-------: | :-------------------- |
-| `id`        |  integer  | not null, primary key |
-| `ratingdId` |  integer  | not null, foreign key |
-| `recipeId`  |  integer  | not null, foreign key |
+
