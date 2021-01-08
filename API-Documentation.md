@@ -22,13 +22,13 @@ Endpoints for the `Users` resource:
 
 Logs in an existing user
 
-#### `POST /session`
+#### `POST /login`
 
 #### Body Parameters
 
 | Parameter    | Type     | Description                                  | Notes    |
 | :----------- | :------- | :------------------------------------------- | :------- |
-| `credential` | `string` | `username` or `email` of the user logging in | required |
+| `email`      | `string` | `or `email` of the user logging in           | required |
 | `password`   | `string` | `password` of the user logging in            | required |
 
 #### Returns
@@ -42,7 +42,7 @@ HTTP-only auth cookie, and returns an error otherwise.
 
 Creates a new user
 
-#### `POST /users`
+#### `POST /users/register`
 
 #### Body Parameters
 
@@ -212,7 +212,7 @@ otherwise. -->
 Creates a new rating for the current recipe, **requires authentication with a
 cookie**
 
-#### `POST /recipes/:id/ratings/`
+#### `POST api/recipes/:id/rateRecipe/`
 
 #### Body Parameters
 
@@ -227,7 +227,7 @@ cookie**
 Returns the created [review object](#review-object) if successful, and returns an
 error otherwise.
 
-#### `POST api/recipes/:id/ratings/`
+#### `POST api/recipes/:id/updateRateRecipe`
 A separate API route for "quick rating" a recipe using the 5-stars icons under the recipe
 
 #### Body/Path Parameters
@@ -250,15 +250,15 @@ error otherwise.
 Edits the current rating for the current recipe, **requires authentication with a
 cookie**
 
-#### `PUT /recipes/:id/ratings/`
+#### `PATCH api/recipes/:id/ratings/`
 
 #### Body Parameters
 
 | Parameter     |          Type         | Description                               | Notes    |
 | :------------ | :-------------------: | :---------------------------------------- | :------- |
 | `starRating`  | non-empty `integer`   | rating for the `recipe` being reviewed    | required |
-| `content`     |         `text`        | review of the `recipe`                    |          |
-
+| `id`          |    `integer`          | id of the `recipe` to be rated            | required |
+ 
 
 #### Returns
 
@@ -272,14 +272,13 @@ error otherwise.
 Deletes a rating for the current user, **requires authentication with a
 cookie**
 
-#### `DELETE /recipes/:id/ratings/`
+#### `DELETE api/recipes/:id/deleteRateRecipe`
 
 #### Body Parameters
 
 | Parameter      |        Type         | Description                               | Notes    |
 | :------------- | :-----------------: | :---------------------------------------- | :------- |
-| `starRating`   | non-empty `integer` | rating for the `recipe` being reviewed    | required |
-| `content`      | `text`              | review of the `recipe`                    |          |
+| `id`           |    `integer`         | id of the `recipe` to be rated            | required |
 
 
 #### Returns
@@ -292,14 +291,15 @@ error otherwise.
 #### Add Recipe to Cupboard
 Adds the recipe to the specified cupboard. Creates an instance in the Cupboard_Recipes join table.
 
-#### `POST /api/recipes/:id/cupboards/:cupboardName`
+#### `POST /api/recipes/saveRecipe`
 
 #### Path Parameters
 | Parameter       | Type     | Description                                              | Notes    |
 | :-------------- | :------- | :------------------------------------------------------- | :------- |
 | `id`            | `ID`     | `id` of the recipe to add                                | required |
 | `cupboardName`  | `string` | `name` of the cupboard that the recipe is being added to | required |
-
+| `cooked`        | `boolean`| value indicating if the recipe has been cooked             | required, default false |
+| `favorited`     | `boolean`| value indicating if the recipe has been favorited          | required  default false|
 #### Returns
 Returns the a [success message](#success-message) if successful, and returns an
 error otherwise.
@@ -309,7 +309,7 @@ error otherwise.
 #### Delete Recipe from Cupboard
 Deletes the recipe from the specified cupboard
 
-#### `DELETE /api/recipes/:id/cupboards/:cupboardName`
+#### `DELETE /api/recipes/unsaveRecipe`
 
 #### Path Parameters
 | Parameter       | Type     | Description                                                | Notes    |
@@ -317,26 +317,62 @@ Deletes the recipe from the specified cupboard
 | `id`            | `ID`     | `id` of the recipe to delete                               | required |
 | `cupboardName`  | `string` | `name` of the cupboard that the recipe is being deleted to | required |
 
+
 #### Returns
 Returns the a [success message](#success-message) if successful, and returns an
 error otherwise.
 
 ---
 
-#### Switch Recipe from Cupboard to another
+#### Switch Recipe to cooked cupboard
 Changes the cupboard that the recipe is in.
 
-#### `PUT /api/recipes/:id/cupboards/:cupboardName`
+#### `PATCH /api/recipes/cookRecipe`
 
 #### Path Parameters
 | Parameter       | Type     | Description                                                | Notes    |
 | :-------------- | :------- | :--------------------------------------------------------- | :------- |
 | `id`            | `ID`     | `id` of the recipe to move                                 | required |
-| `cupboardName`  | `string` | `name` of the cupboard that the recipe is being moved to   | required |
+| `cupboardId`    | `ID`     | `id` of the cupboard that the recipe is being moved to     | required |
+
+Returns the a [success message](#success-message) if successful, and returns an
+error otherwise.
+#### `PATCH /api/recipes/uncookRecipe`
+
+#### Path Parameters
+| Parameter       | Type     | Description                                                | Notes    |
+| :-------------- | :------- | :--------------------------------------------------------- | :------- |
+| `id`            | `ID`     | `id` of the recipe to move                                 | required |
+| `cupboardId`    | `ID`     | `id` of the cupboard that the recipe is being moved to     | required |
+
+Returns the a [success message](#success-message) if successful, and returns an
+error otherwise.
+
+#### `PATCH /api/recipes/favoriteRecipe`
+
+#### Path Parameters
+| Parameter       | Type     | Description                                                | Notes    |
+| :-------------- | :------- | :--------------------------------------------------------- | :------- |
+| `id`            | `ID`     | `id` of the recipe to move                                 | required |
+| `cupboardId`    | `ID`     | `id` of the cupboard that the recipe is being moved to     | required |
 
 #### Returns
 Returns the a [success message](#success-message) if successful, and returns an
 error otherwise.
+
+#### `PATCH /api/recipes/unfavoriteRecipe`
+
+#### Path Parameters
+| Parameter       | Type     | Description                                                | Notes    |
+| :-------------- | :------- | :--------------------------------------------------------- | :------- |
+| `id`            | `ID`     | `id` of the recipe to move                                 | required |
+| `cupboardId`    | `ID`     | `id` of the cupboard that the recipe is being moved to     | required |
+
+
+#### Returns
+Returns the a [success message](#success-message) if successful, and returns an
+error otherwise.
+
 
 
 ---
