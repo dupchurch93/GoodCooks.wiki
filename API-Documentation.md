@@ -298,8 +298,8 @@ Adds the recipe to the specified cupboard. Creates an instance in the Cupboard_R
 | :-------------- | :------- | :------------------------------------------------------- | :------- |
 | `id`            | `ID`     | `id` of the recipe to add                                | required |
 | `cupboardName`  | `string` | `name` of the cupboard that the recipe is being added to | required |
-| `cooked`        | `boolean`| value indicating if the recipe has been cooked             | required, default false |
-| `favorited`     | `boolean`| value indicating if the recipe has been favorited          | required  default false|
+| `cooked`        | `boolean`| value indicating if the recipe has been cooked           | required, default false |
+| `favorited`     | `boolean`| value indicating if the recipe has been favorited        | required  default false|
 #### Returns
 Returns the a [success message](#success-message) if successful, and returns an
 error otherwise.
@@ -315,7 +315,7 @@ Deletes the recipe from the specified cupboard
 | Parameter       | Type     | Description                                                | Notes    |
 | :-------------- | :------- | :--------------------------------------------------------- | :------- |
 | `id`            | `ID`     | `id` of the recipe to delete                               | required |
-| `cupboardName`  | `string` | `name` of the cupboard that the recipe is being deleted to | required |
+| `Name`         | `string` | `name` of the cupboard that the recipe is being deleted fro | required |
 
 
 #### Returns
