@@ -280,14 +280,30 @@ can **mark this as a good recipe and one to use at a later date**.
   - The recipe is updated to show favorited as true
 
 
-
-
 ## Unfavorite a Recipe
 
-As a **logged-in user**, I want to **be able to unlike a recipe**, so that I
-can **retract my appreciation for a recipe to all the other users**.
+As a **logged-in user**, I want to **be unfavorite a recipe**, so that I
+can **retract my appreciation for a recipe and no longer see the recipe listed under my favorites cupboard**.
 
-...Questions and Acceptance Criteria
+### Questions
+
+  - What if the user unfavorites a recipe that is saved in another cupboard?
+    - The user can still view the unfavorited recipe in those cupboards.
+  - What if the user wants to re-add the recipe to favorites?
+    - The button changes to mark the recipe as a favorite again after unfavorite is clicked.
+  - What is the user unfavorites all their recipes?
+    - The user's favorited cupboard will be empty.
+
+  ### Acceptance Criteria
+
+    1. **Given** that I'm a user who is logged in and
+      - **When** I'm on the `/cupboards/favorited` route
+      - **Then** there will be a button to unfavorite the recipe next to each recipe.
+    2. **When** I try to unfavorit the recipe
+      - **Then** I will see the unfavorite button change back to mark as favorite.
+    3. **Given** that I have deleted all recipes from the favorited cupboard and navigate back to it
+        - **When** I am on the `/cupboards/favorited`
+        - **Then** I will see a message that states to favorite recipes to add to this cupboard.
 
 ## User Profile Page
 
