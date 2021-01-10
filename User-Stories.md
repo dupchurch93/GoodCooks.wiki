@@ -299,7 +299,7 @@ can **retract my appreciation for a recipe and no longer see the recipe listed u
 1. **Given** that I'm a user who is logged in and
     - **When** I'm on the `/cupboards/favorited` route
     - **Then** there will be a button to unfavorite the recipe next to each recipe.
-  2. **When** I try to unfavorit the recipe
+    - **When** I try to unfavorit the recipe
     - **Then** I will see the unfavorite button change back to mark as favorite.
 3. **Given** that I have deleted all recipes from the favorited cupboard and navigate back to it
     - **When** I am on the `/cupboards/favorited`
@@ -311,6 +311,28 @@ As a **logged-in user**, I want to **be able to see all the recipes that I
 created**, so that I can **browse through all my thoughts I shared with the
 other users on GoodCooks**.
 
-As a **logged-in user**, I want to **be able to see all the recipes for a single
-user other than myself**, so that I can **browse through all the thoughts for
-the user that I'm interested in knowing more about at the moment**.
+
+### Questions
+
+- What will the user have access to from his homepage?
+  - The user will see his cupboards, a few random random recipes to try, and other cooking related news.
+- What cupboards will the user see?
+  - The user will have links to the 4 default cupboards: all saved recipes, cooked recipes, uncooked recipes, and favorited recipes.
+- What recipes will the user see upon logging in?
+  - The user will see 4 random recipes to try out when logging in. These change upon refresh.
+- What if the user wants to logout?
+  - The user will have a logout button on the navbar should they wish to log out.
+- What route is the homepage using?
+  - The homepage uses the '/' root directory. If the user is not logged in then this will just contain the random recipes to try withou the ability to add them to cupboards or rate.
+
+### Acceptance Criteria
+
+1. **Given** that I'm a logged-in user and
+   - **When** I'm on the `/` route
+   - **Then** I will see all my cupboards, recipes, and cooking news.
+2. **When** I click on any of my cupboard links
+   - **Then** I will be sent to the corresponding `/cupboards` route.
+3. **When** I view the recipes section of the home page
+   - **Then** I will see 4 random recipes with the ability to go to their page, save them, or rate them.
+4. **When** I click on the logout button
+   - **Then** I will be logged out and shown the homepage again without the welcome user message and access to cupboards or rating/saving recipes.
