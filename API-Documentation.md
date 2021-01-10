@@ -122,7 +122,7 @@ Endpoints for the `Cupboards` resource:
 
 Retrieves all the Cupboards
 
-#### `GET /cupboards`
+#### `GET /cupboards/saved`
 
 #### Query Parameters
 
@@ -144,13 +144,13 @@ an error otherwise
 
 Retrieves a single Cupboard with the specified id
 
-#### `GET /cupboards/:id`
+#### `GET /cupboards/:cupboardname`
 
 #### Path Parameters
 
 | Parameter | Type | Description                      | Notes    |
 | :-------- | :--- | :------------------------------- | :------- |
-| `id`      | `ID` | `id` of the Cupboard to retrieve | required |
+| `name`      | `string` | `name` of the Cupboard to retrieve | required |
 
 #### Returns
 
@@ -162,7 +162,7 @@ otherwise.
 Endpoints for the `Ratings` resource:
 
 - [Retrieve All Ratings For A Recipe](#retrieve-all-Ratings) - `GET /api/recipes/id/Ratings`
-- [Retrieve a Single Rating](#retrieve-a-single-Rating) - `GET /Ratings/:id`
+
 
 ---
 
@@ -212,30 +212,15 @@ otherwise. -->
 Creates a new rating for the current recipe, **requires authentication with a
 cookie**
 
-#### `POST api/recipes/:id/rateRecipe/`
+#### `POST api/recipes/rateRecipe`
 
 #### Body Parameters
 
 | Parameter     |        Type          | Description                                   | Notes    |
 | :------------ | :------------------: | :-------------------------------------------- | :------- |
+| `recipeId`  | non-empty `integer`  | Id for the `recipe` being reviewed        | required |
 | `starRating`  | non-empty `integer`  | rating for the `recipe` being reviewed        | required |
 | `content`     |    `text`            | review of the `recipe`                        |          |
-
-
-#### Returns
-
-Returns the created [review object](#review-object) if successful, and returns an
-error otherwise.
-
-#### `POST api/recipes/:id/updateRateRecipe`
-A separate API route for "quick rating" a recipe using the 5-stars icons under the recipe
-
-#### Body/Path Parameters
-
-| Parameter     |        Type          | Description                                   | Notes    |
-| :------------ | :------------------: | :-------------------------------------------- | :------- |
-| `starRating`  | non-empty `integer`  | rating for the `recipe` being reviewed        | required |
-| `id`          |    `integer`         | id of the `recipe` to be rated                | required |
 
 
 #### Returns
@@ -250,15 +235,16 @@ error otherwise.
 Edits the current rating for the current recipe, **requires authentication with a
 cookie**
 
-#### `PATCH api/recipes/:id/ratings/`
+#### `PATCH api/recipes/rateRecipe``
 
 #### Body Parameters
 
 | Parameter     |          Type         | Description                               | Notes    |
 | :------------ | :-------------------: | :---------------------------------------- | :------- |
+| `recipeId`  | non-empty `integer`  | Id for the `recipe` being reviewed        | required |
 | `starRating`  | non-empty `integer`   | rating for the `recipe` being reviewed    | required |
 | `id`          |    `integer`          | id of the `recipe` to be rated            | required |
- 
+
 
 #### Returns
 
@@ -272,12 +258,13 @@ error otherwise.
 Deletes a rating for the current user, **requires authentication with a
 cookie**
 
-#### `DELETE api/recipes/:id/deleteRateRecipe`
+#### `DELETE api/recipes/deleteRateRecipe`
 
 #### Body Parameters
 
 | Parameter      |        Type         | Description                               | Notes    |
 | :------------- | :-----------------: | :---------------------------------------- | :------- |
+| `recipeId`  | non-empty `integer`  | Id for the `recipe` being reviewed        | required |
 | `id`           |    `integer`         | id of the `recipe` to be rated            | required |
 
 
