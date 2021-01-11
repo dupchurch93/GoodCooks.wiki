@@ -27,7 +27,6 @@ buttons, user can rate the recipe on a 5 star scale
 
 ### API Routes Used
 
-- [`GET /api/chirps`](./API-Documentation#retrieve-all-chirps)
 - [`POST /api/recipes/saveRecipe`]
 - [`POST /api/recipes/rateRecipe`]
 - [`DELETE /api/recipes/unsaveRecipe`]
