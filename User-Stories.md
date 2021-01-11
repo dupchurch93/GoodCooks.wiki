@@ -89,7 +89,20 @@ try out the site with a demo user login via a single button click on the login
 and signup form**, so that I can **access GoodCooks without having to go through
 the trouble of creating a new account**.
 
-...Questions and Acceptance Criteria
+### Questions
+
+- will a user information be required to use the demo button?
+- Will the demo user have full access to features?
+- What routes should we use for the demo user?
+- Where should the user be redirected after logging in as a demo user?
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who has not signed up yet and
+   - **When** I'm on the `/login` route
+   - **Then** there will be a button that says "Demo user" that will log in the user with one click
+2. **When** I am logged in as a demo user
+   - **Then** i will be redirected to the home page and will have full access to GoodCooks, although specific user information such as saved or favorited recipes will not be linked to a specific person
 
 ## Logout
 
@@ -97,7 +110,16 @@ As a **logged-in user**, I want to **logout via a button on the navigation
 bar**, so that I can **hide my account information to the rest of the users
 on this device**.
 
-...Questions and Acceptance Criteria
+### Questions
+
+- where will the button be located?
+- Where will the user be directed after logging out
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who is logged in
+   - **When** I click the log out button on the navbar
+   - **Then** I will be logged out and redirected to the GoodCooks home page
 
 ## See all the Recipes
 
@@ -254,10 +276,18 @@ GoodCooks can see it anymore, including myself**.
 ### Questions
 
 - What if a user wants to remove only their star rating?
-  - A star rating is required; if the user wants to remove the star rating they must
-    delete their rating entirely.
+  - A user can simply do this by pressing the delete button right next to the stars
 - Is this action recoverable?
-  - No, this action is permanent, and the
+  - No, but a user can easily just rate the recipe again
+
+### Acceptance Criteria
+
+    1. **Given** that I'm a user who is logged in and
+      - **When** I'm on the the home route or the`/recipes/:id`
+      - **Then** there will be the users previous star rating displayed under the recipe.
+    2. **When** I try to delete my star rating on the recipe by clicking the delete button
+      - **Then** I will see the star rating change from my previous rating to an unrated recipe without the page refreshing
+       
 
 ## Save a Recipe to a Cupboard
 
