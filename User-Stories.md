@@ -281,11 +281,10 @@ GoodCooks can see it anymore, including myself**.
   - No, but a user can easily just rate the recipe again
 
 ### Acceptance Criteria
-
-    1. **Given** that I'm a user who is logged in and
+1. **Given** that I'm a user who is logged in and
       - **When** I'm on the the home route or the`/recipes/:id`
       - **Then** there will be the users previous star rating displayed under the recipe.
-    2. **When** I try to delete my star rating on the recipe by clicking the delete button
+2. **When** I try to delete my star rating on the recipe by clicking the delete button
       - **Then** I will see the star rating change from my previous rating to an unrated recipe without the page refreshing
        
 
