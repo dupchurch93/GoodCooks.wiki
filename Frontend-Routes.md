@@ -22,29 +22,18 @@ Registration page
 
 Authentication required to access
 
-Navigation bar, list of chirps, chirp creation form, chirp edit form, chirp
-delete button, chirp like/unlike button
+Navigation bar, list of recipes, list of user cupboards, "save", "cooked", and "favorite" recipe
+buttons, user can rate the recipe on a 5 star scale
 
 ### API Routes Used
 
-- [`GET /api/chirps`](./API-Documentation#retrieve-all-chirps)
-- [`POST /api/chirps`](./API-Documentation#create-a-chirp)
-- [`POST /api/chirps/:id/likes`](./API-Documentation#like-a-chirp)
-- [`DELETE /api/chirps/:id/likes`](./API-Documentation#unlike-a-chirp)
-- [`PUT /api/chirps/:id`](./API-Documentation#edit-a-chirp)
-- [`DELETE /api/chirps/:id`](./API-Documentation#delete-a-chirp)
-
-## `/chirps/:id`
-
-Authentication required to access
-
-Navigation bar, details for specified chirp, chirp edit form, chirp
-delete button, chirp like/unlike button
-
-### API Routes Used
-
-- [`GET /api/chirps`](./API-Documentation#retrieve-a-single-chirp)
-- [`POST /api/chirps/:id/likes`](./API-Documentation#like-a-chirp)
-- [`DELETE /api/chirps/:id/likes`](./API-Documentation#unlike-a-chirp)
-- [`PUT /api/chirps/:id`](./API-Documentation#edit-a-chirp)
-- [`DELETE /api/chirps/:id`](./API-Documentation#delete-a-chirp)
+- [`POST /api/recipes/saveRecipe`]
+- [`POST /api/recipes/rateRecipe`]
+- [`DELETE /api/recipes/unsaveRecipe`]
+- [`DELETE /api/chirps/:id/likes`]
+- [`PATCH /api/recipes/cookRecipe`]
+- [`PATCH /api/recipes/uncookRecipe`]
+- [`PATCH /api/recipes/favoriteRecipe`]
+- [`PATCH /api/recipes/unfavoriteRecipe`]
+- [`PATCH /api/recipes/updateRateRecipe`]
+- [`DELETE /api/recipes/deleteRateRecipe`]

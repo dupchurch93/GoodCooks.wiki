@@ -14,9 +14,9 @@ a form**, so that I can **access my private information**.
 - Will we allow OAuth authentication via a third party?
   - Not yet -- maybe in a future story
 - What happens if the user doesn't exist yet?
-  - Display the message ```Invalid Login :( please try again.```
+  - Display the message `Invalid Login :( please try again.`
 - What happens if the user enters the wrong password?
-  - Display the message ```Invalid Login :( please try again.```
+  - Display the message `Invalid Login :( please try again.`
 - Should this story include allowing a user to reset their password?
   - Not yet -- maybe in a future story
 - Should logging in use session-based or use token-based authentication?
@@ -45,8 +45,6 @@ a form**, so that I can **access my private information**.
 6. **Given** that I am a logged-out user
    - **When** I try to navigate to the homepage at the `/` route
    - **Then** I will be redirected to the `/login` route
-
-
 
 ## Signup
 
@@ -77,10 +75,10 @@ via a signup form**, so that I can **access GoodCooks**.
    and press Enter or press the "Sign Up" button
    - **Then** at the top of the form, I will see a red message
      `Password must be at least 6 characters long.`
-3. **When** I try to fill out the form with a valid email, username, and
+4. **When** I try to fill out the form with a valid email, username, and
    password and press Enter or press the "Sign Up" button
    - **Then** I will be redirected to the homepage at the `/` route.
-4. **Given** that I am a user that just signed up
+5. **Given** that I am a user that just signed up
    - **When** I refresh the homepage at the `/` route
    - **Then** I will still be logged in
 
@@ -91,7 +89,20 @@ try out the site with a demo user login via a single button click on the login
 and signup form**, so that I can **access GoodCooks without having to go through
 the trouble of creating a new account**.
 
-...Questions and Acceptance Criteria
+### Questions
+
+- will a user information be required to use the demo button?
+- Will the demo user have full access to features?
+- What routes should we use for the demo user?
+- Where should the user be redirected after logging in as a demo user?
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who has not signed up yet and
+   - **When** I'm on the `/login` route
+   - **Then** there will be a button that says "Demo user" that will log in the user with one click
+2. **When** I am logged in as a demo user
+   - **Then** i will be redirected to the home page and will have full access to GoodCooks, although specific user information such as saved or favorited recipes will not be linked to a specific person
 
 ## Logout
 
@@ -99,13 +110,23 @@ As a **logged-in user**, I want to **logout via a button on the navigation
 bar**, so that I can **hide my account information to the rest of the users
 on this device**.
 
-...Questions and Acceptance Criteria
+### Questions
+
+- where will the button be located?
+- Where will the user be directed after logging out
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who is logged in
+   - **When** I click the log out button on the navbar
+   - **Then** I will be logged out and redirected to the GoodCooks home page
 
 ## See all the Recipes
 
 As a **logged-in user**, I want to **see all the recipes in GoodCooks**, so that I can **view individual recipes, rate recipes, and save recipes**.
 
 ### Questions
+
 - Will the user need to be logged in to see the recipes?
   - Users can see recipes whether logged in or logged out
 - What routes should we use for viewing all the recipes?
@@ -134,16 +155,18 @@ As a **logged-in user**, I want to **see all the recipes in GoodCooks**, so that
    - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
 3. **When** I try to save or rate a recipe
    - **Then** there will be a popup message that say `Please login or sign up in order to save or rate recipes`.
-3. **Given** that I am a user that is logged in
+4. **Given** that I am a user that is logged in
    - **When** I click on a recipe link
    - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
-4. **When** I try to save a recipe
+5. **When** I try to save a recipe
    - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
 
 ## Add recipe to a Cupboard
+
 As a user, I want to be able to add a recipe to my cupboard.
 
 ### Questions
+
 - Will the the user need to be logged in to see their cupboards?
   - Yes
 - How many cupboards will a user have?
@@ -154,13 +177,16 @@ As a user, I want to be able to add a recipe to my cupboard.
 ### Acceptance Criteria
 
 1. **Given** that I'm a **logged-in user**, and
-   - **When** I'm on the  route `/recipes/:id`
+   - **When** I'm on the route `/recipes/:id`
    - **Then** there will be a button to add the recipe to a cupboard
-1
+     1
+
 ## Delete recipe from a Cupboard
+
 As a **logged-in user**, I want to be able to delete a recipe to my cupboard.
 
 ### Questions
+
 - What routes should use to add recipes to a cupboard?
   - adding later
 - Is this action recoverable?
@@ -169,7 +195,7 @@ As a **logged-in user**, I want to be able to delete a recipe to my cupboard.
 ### Acceptance Criteria
 
 1. **Given** that I'm a user who is logged in and
-   - **When** I'm on the  route `GET /cupboards/:id`
+   - **When** I'm on the route `GET /cupboards/:id`
    - **Then** there will be a button to delete the recipe from a cupboard
 
 ## Create a Rating
@@ -193,10 +219,10 @@ recipe page**, so that I can **tell others my thoughts on the recipe**.
    - **Then** at the top of the form, I will see a red message
      `A star rating is required to submit a rating.`
 3. **Given** that I have already left a review on a recipe
-    **When** I try to update the review and
-    **When** I am on the `/recipes/:id/ratings`
-      - **Then** I will see an edit button that reads
-        `Edit your rating.`
+   **When** I try to update the review and
+   **When** I am on the `/recipes/:id/ratings`
+   - **Then** I will see an edit button that reads
+     `Edit your rating.`
 
 ## Edit a Rating
 
@@ -208,19 +234,19 @@ As a **logged-in user**, I want to **see if ratings that other users made have
 been edited**, so that I can **see if there was a difference in their original
 rating**.
 
-  ### Questions
+### Questions
 
-  - What if the user already has a review written?
-    - A user can update their star rating and written review.
-  - What if the user has a star rating but no text rating?
-    - A user may update their rating, which includes adding text.
-  - What is the user deletes all their text?
-    - A user can remove their text review
-  - What if a user wants to remove their star rating?
-    - A star rating is required; if the user wants to remove the star rating they must
-      delete their rating entirely.
+- What if the user already has a review written?
+  - A user can update their star rating and written review.
+- What if the user has a star rating but no text rating?
+  - A user may update their rating, which includes adding text.
+- What is the user deletes all their text?
+  - A user can remove their text review
+- What if a user wants to remove their star rating?
+  - A star rating is required; if the user wants to remove the star rating they must
+    delete their rating entirely.
 
-  ### Acceptance Criteria
+### Acceptance Criteria
 
     1. **Given** that I'm a user who is logged in and
       - **When** I'm on the `/recipes/:id/ratings` route
@@ -247,38 +273,112 @@ As a **logged-in user**, I want to **be able to delete my own rating**, so that 
 can **retract my thoughts from the rest of the users so none of the users in
 GoodCooks can see it anymore, including myself**.
 
- ### Questions
+### Questions
 
-  - What if a user wants to remove only their star rating?
-    - A star rating is required; if the user wants to remove the star rating they must
-      delete their rating entirely.
-  - Is this action recoverable?
-    - No, this action is permanent, and the
+- What if a user wants to remove only their star rating?
+  - A user can simply do this by pressing the delete button right next to the stars
+- Is this action recoverable?
+  - No, but a user can easily just rate the recipe again
+
+### Acceptance Criteria
+1. **Given** that I'm a user who is logged in and
+      - **When** I'm on the the home route or the`/recipes/:id`
+      - **Then** there will be the users previous star rating displayed under the recipe.
+2. **When** I try to delete my star rating on the recipe by clicking the delete button
+      - **Then** I will see the star rating change from my previous rating to an unrated recipe without the page refreshing
+       
 
 ## Save a Recipe to a Cupboard
 
-As a **logged-in user**, I want to **be able to like a recipe**, so that I
-can **convey my appreciation for a recipe to all other users**.
+As a **logged-in user**, I want to **be able to save a recipe**, so that I
+can **view them later at my leisure**.
 
-...Questions and Acceptance Criteria
+### Questions
+
+- What if the user is not logged in?
+  - The user will not see `save` buttons rendered on their page.
+- What if the user saves a recipe by mistake?
+  - They may unsave a recipe.
+- What if a user forgets to save a recipe and marks it as cooked or favorited?
+  - By default, any recipes marked as cooked/uncooked/favorited are saved.
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who is logged in and
+   - **When** I'm on the `/recipes` or `/` route
+   - **Then** there will be a button to save the recipe next to each recipe.
+   - **When** I try to save the recipe
+   - **Then** I will see the save button change back to mark as save or unsave.
+2. **Given** that I have some recipes saved
+
+   - **When** I am on the `/cupboards/saved` route
+   - **Then** I will see all my saved recipes rendered in the table.
+
+3. **Given** that I have no recipes saved
+   - **When** I am on the `/cupboards/saved` route
+   - **Then** I will see a message telling me to add recipes to my cupboard.
 
 ## Move a Recipe to another Cupboard
 
-As a **logged-in user**, I want to **be able to like a recipe**, so that I
-can **convey my appreciation for a recipe to all other users**.
+As a **logged-in user**, I want to **be able to mark a recipe as cooked, uncooked, or favorited**, so that I
+can **organize my saved recipes**.
 
-...Questions and Acceptance Criteria
+### Questions
+
+- What if the user is not logged in?
+  - The user cannot access this page.
+- What if the user moves the recipe to the wrong cupboard by mistake?
+  - The buttons will change dynamically to indicate the status of the table before the page is loaded.
+- What if a user wants to get rid of the recipe?
+  - The user can unsave the recipe, which will remove it from all cupboards.
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who is logged in and
+   - **When** I'm on the `/recipes` or `/` route
+   - **Then** there will be a buttons to mark as cooked/favorited next to each recipe.
+   - **When** I try to mark as cooked/favorited
+   - **Then** I will see the buttons change to add or remove from those cupboards.
+2. **Given** that I have some recipes marked as cooked/favorited
+   - **When** I am on the corresponding `/cupboards/cooked`/`/cupboards/uncooked`/`/cupboards/favorited` route
+   - **Then** I will see all my marked recipes rendered in the table.
+   - **When** I click the add/remove buttons for the corresponding cupboard
+   - **Then** I will see the button change dynamically and
+   - **Then** I can change the cupboards I want them to be a part of before loading the cupboard
+3. **Given** that I have no recipes saved
+   - **When** I am on the `/cupboards/saved` route
+   - **Then** I will see a message telling me to add recipes to my cupboard.
 
 ## Favorite a Recipe
 
 As a **logged-in user**, I want to **mark a recipe as favorite**, so that I
-can **mark this as a good recipe and one to use at a later date**.
+can **mark this as a good recipe and to use at a later date**.
+
+### Questions
 
 - What happens when the user clicks the favorite button?
-  - The recipe is marked as a favorite and saved in the `saved` cupboard
+  - The recipe is marked as a favorite and saved in the `saved` and `favorited` cupboard
 - What happens if the recipe is already in the `saved` cupboard?
   - The recipe is updated to show favorited as true
+- What happens if the user unsaves a recipe that is favorited?
+  - The recipe is unsaved, and removed from all cupboards by default.
 
+### Acceptance Criteria
+
+1. **Given** that I'm a user who is logged in and
+   - **When** I'm on the `/recipes/` or `/` route
+   - **Then** there will be a button to favorite the recipe next to each recipe.
+   - **When** I try to favorite the recipe
+   - **Then** I will see the favorite button change from favorite to unfavorite.
+2. **Given** that I am a user who is logged in and haven't saved a recipe
+   - **When** I click the favorite button
+   - **Then** I will see that the recipe is both saved and marked as favorited.
+3. **Given** that I have some recipes marked as favorited
+   - **When** I am on the `/cupboards/favorited` route
+   - **Then** I will see all my favorited recipes rendered in the table.
+4. **Given** that I have no recipes favorited
+   - **When** I am on the `/cupboards/favorited` route
+   - **Then** I will see a message telling me to add recipes to my cupboard.
 
 ## Unfavorite a Recipe
 
@@ -297,20 +397,19 @@ can **retract my appreciation for a recipe and no longer see the recipe listed u
 ### Acceptance Criteria
 
 1. **Given** that I'm a user who is logged in and
-    - **When** I'm on the `/cupboards/favorited` route
-    - **Then** there will be a button to unfavorite the recipe next to each recipe.
-    - **When** I try to unfavorit the recipe
-    - **Then** I will see the unfavorite button change back to mark as favorite.
-3. **Given** that I have deleted all recipes from the favorited cupboard and navigate back to it
-    - **When** I am on the `/cupboards/favorited`
-    - **Then** I will see a message that states to favorite recipes to add to this cupboard.
+   - **When** I'm on the `/cupboards/favorited` route
+   - **Then** there will be a button to unfavorite the recipe next to each recipe.
+   - **When** I try to unfavorite the recipe
+   - **Then** I will see the unfavorite button change back to mark as favorite.
+2. **Given** that I have deleted all recipes from the favorited cupboard and navigate back to it
+   - **When** I am on the `/cupboards/favorited`
+   - **Then** I will see a message that states to favorite recipes to add to this cupboard.
 
 ## User Profile Page
 
 As a **logged-in user**, I want to **be able to see all the recipes that I
 created**, so that I can **browse through all my thoughts I shared with the
 other users on GoodCooks**.
-
 
 ### Questions
 
